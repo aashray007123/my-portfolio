@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aashray Thakur | MERN Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-purple: #bc13fe;
+            --bg-dark: #050505;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border-glow: rgba(0, 243, 255, 0.3);
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Futuristic Background Grid */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Radial Glow Overlay */
+        .glow-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, transparent 0%, var(--bg-dark) 90%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Neon Text Effect */
+        .neon-text {
+            text-shadow: 0 0 5px var(--neon-cyan), 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan);
+        }
+        
+        .neon-text-purple {
+            text-shadow: 0 0 5px var(--neon-purple), 0 0 10px var(--neon-purple), 0 0 20px var(--neon-purple);
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.4);
+            transform: translateY(-5px);
+        }
+
+        /* Neon Button */
+        .neon-btn {
+            border: 2px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .neon-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--neon-cyan);
+            transition: all 0.3s ease;
+            z-index: -1;
+        }
+
+        .neon-btn:hover {
+            color: #000;
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        .neon-btn:hover::before {
+            left: 0;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: var(--neon-cyan); border-radius: 4px; }
+
+        /* Profile Photo Circle Glow Animation */
+        .photo-container {
+            position: relative;
+            animation: pulse-glow 3s infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 20px rgba(0, 243, 255, 0.3), inset 0 0 10px rgba(0, 243, 255, 0.1); }
+            100% { box-shadow: 0 0 40px rgba(0, 243, 255, 0.6), inset 0 0 20px rgba(0, 243, 255, 0.2); }
+        }
+
+        .rotating-ring {
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+            border: 2px dashed var(--neon-cyan);
+            border-radius: 50%;
+            animation: spin 15s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <div class="grid-bg"></div>
+    <div class="glow-overlay"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 backdrop-blur-md bg-black/30 border-b border-cyan-500/30">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="font-orbitron text-2xl font-bold neon-text">PORTFOLIO</a>
+            <div class="hidden md:flex space-x-8 font-orbitron text-sm tracking-wider">
+                <a href="#about" class="hover:text-cyan-400 transition duration-300">ABOUT</a>
+                <a href="#skills" class="hover:text-cyan-400 transition duration-300">SKILLS</a>
+                <a href="#projects" class="hover:text-cyan-400 transition duration-300">PROJECTS</a>
+                <a href="#experience" class="hover:text-cyan-400 transition duration-300">EXPERIENCE</a>
+                <a href="#contact" class="hover:text-cyan-400 transition duration-300">CONTACT</a>
+            </div>
+            <a href="#contact" class="neon-btn px-4 py-2 text-xs font-bold rounded">Hire Me</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="min-h-screen flex items-center justify-center relative z-10 pt-20 pb-10">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            
+            <!-- Left Side: Text -->
+            <div class="text-center md:text-left">
+                <p class="font-orbitron text-cyan-400 tracking-[0.5em] mb-4 reveal">WELCOME TO MY PORTFOLIO</p>
+                <h1 class="text-5xl md:text-7xl font-orbitron font-black mb-6 reveal">
+                    AASHRAY <span class="neon-text-purple">THAKUR</span>
+                </h1>
+                <h2 class="text-xl md:text-3xl font-light tracking-widest text-gray-300 mb-10 reveal">
+                    MERN STACK / FULL STACK DEVELOPER
+                </h2>
+                <div class="flex justify-center md:justify-start space-x-6 reveal">
+                    <a href="#projects" class="neon-btn px-8 py-3 font-bold rounded">View Work</a>
+                    <a href="#" class="neon-btn px-8 py-3 font-bold rounded" style="border-color: var(--neon-purple); color: var(--neon-purple);">Download CV</a>
+                </div>
+            </div>
+
+            <!-- Right Side: Circular Photo -->
+            <div class="flex justify-center md:justify-end reveal">
+                <div class="relative w-64 h-64 md:w-80 md:h-80">
+                    <!-- Rotating outer ring -->
+                    <div class="rotating-ring"></div>
+                    <!-- Glowing Circle Border -->
+                    <div class="photo-container w-full h-full rounded-full p-2 border-2 border-cyan-500">
+                        <div class="w-full h-full rounded-full overflow-hidden border-4 border-[#050505] bg-cyan-500/10">
+                            <img src="https://z-cdn-media.chatglm.cn/files/e3394653-d021-4ffb-9bbf-a02d3ef0e0b1.jpeg?auth_key=1886083964-ebf1e6154fdb4442add14bff75c350ba-0-831fb6a0b305ef3b402c09dd2fd04e37" alt="Aashray Thakur" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <!-- Futuristic HUD Tag -->
+                    <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-[#050505] px-4 py-1 border border-cyan-500/50 rounded text-cyan-400 font-orbitron text-xs tracking-widest whitespace-nowrap">
+                        DEV_PROFILE.exe
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 container mx-auto px-6 relative z-10">
+        <div class="max-w-4xl mx-auto reveal">
+            <h2 class="text-4xl font-orbitron font-bold mb-8 neon-text">ABOUT ME</h2>
+            <div class="glass-card p-8 rounded-lg">
+                <p class="text-lg text-gray-300 leading-relaxed">
+                    MERN Stack Developer with hands-on experience building and maintaining full-stack web applications using MongoDB, Express.js, React.js, and Node.js. Skilled in developing responsive user interfaces, RESTful APIs, and database-driven backend systems. Completed a professional Full Stack Developer internship at Mind Coders, recognized for fast learning, timely delivery, and technical contribution. Strong foundation in Data Structures & Algorithms, OOPs, DBMS, and Operating Systems, with a track record of delivering functional, production-style applications.
+                </p>
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                    <div class="p-4 border border-cyan-500/20 rounded">
+                        <p class="text-cyan-400 font-orbitron text-xl">Indore, MP</p>
+                        <p class="text-gray-500 text-sm">Location</p>
+                    </div>
+                    <div class="p-4 border border-cyan-500/20 rounded">
+                        <p class="text-cyan-400 font-orbitron text-xl">8.0 CGPA</p>
+                        <p class="text-gray-500 text-sm">MCA (SAGE Univ)</p>
+                    </div>
+                    <div class="p-4 border border-cyan-500/20 rounded">
+                        <p class="text-cyan-400 font-orbitron text-xl">1st Place</p>
+                        <p class="text-gray-500 text-sm">SnowHacks Hackathon</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 container mx-auto px-6 relative z-10">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-4xl font-orbitron font-bold mb-12 text-center neon-text-purple reveal">TECH ARSENAL</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-card p-6 rounded-lg reveal">
+                    <h3 class="text-xl font-orbitron text-cyan-400 mb-4">Languages</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>JavaScript (ES6+)</li>
+                        <li>C, C++</li>
+                        <li>SQL</li>
+                        <li>HTML5, CSS3</li>
+                    </ul>
+                </div>
+                <div class="glass-card p-6 rounded-lg reveal">
+                    <h3 class="text-xl font-orbitron text-cyan-400 mb-4">Frontend</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>React.js</li>
+                        <li>Tailwind CSS</li>
+                        <li>Bootstrap</li>
+                        <li>Responsive Design</li>
+                    </ul>
+                </div>
+                <div class="glass-card p-6 rounded-lg reveal">
+                    <h3 class="text-xl font-orbitron text-cyan-400 mb-4">Backend & DB</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Node.js</li>
+                        <li>Express.js</li>
+                        <li>REST API Development</li>
+                        <li>MongoDB, MySQL</li>
+                    </ul>
+                </div>
+                <div class="glass-card p-6 rounded-lg reveal">
+                    <h3 class="text-xl font-orbitron text-cyan-400 mb-4">Tools & CS</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Git, GitHub, Postman</li>
+                        <li>VS Code</li>
+                        <li>DSA, OOPs, DBMS</li>
+                        <li>Operating Systems, SDLC</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 container mx-auto px-6 relative z-10">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-4xl font-orbitron font-bold mb-12 text-center neon-text reveal">PROJECTS</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="glass-card p-8 rounded-lg reveal">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-2xl font-orbitron font-bold text-white">Prime Style Clothing</h3>
+                        <i class="fas fa-shopping-cart text-2xl text-cyan-400"></i>
+                    </div>
+                    <p class="text-cyan-400 text-sm mb-4 font-orbitron">MERN Stack | REST APIs</p>
+                    <p class="text-gray-400 mb-6">Full-featured e-commerce web application supporting product browsing, cart management, and checkout flows. Built mobile-first frontend interfaces and integrated RESTful backend APIs for product, cart, and order management.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-cyan-400 hover:text-white transition flex items-center"><i class="fab fa-github mr-2"></i> Code</a>
+                        <a href="#" class="text-cyan-400 hover:text-white transition flex items-center"><i class="fas fa-external-link-alt mr-2"></i> Live</a>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="glass-card p-8 rounded-lg reveal">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-2xl font-orbitron font-bold text-white">InsightMeter AI Suite</h3>
+                        <i class="fas fa-robot text-2xl text-cyan-400"></i>
+                    </div>
+                    <p class="text-cyan-400 text-sm mb-4 font-orbitron">React.js | Node.js | MongoDB</p>
+                    <p class="text-gray-400 mb-6">AI-powered productivity platform offering smart utility tools to streamline user workflows. Developed dynamic, responsive frontend interfaces and backend services supporting real-time functionality and efficient data storage.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-cyan-400 hover:text-white transition flex items-center"><i class="fab fa-github mr-2"></i> Code</a>
+                        <a href="#" class="text-cyan-400 hover:text-white transition flex items-center"><i class="fas fa-external-link-alt mr-2"></i> Live</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Education Section -->
+    <section id="experience" class="py-24 container mx-auto px-6 relative z-10">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-orbitron font-bold mb-12 text-center neon-text-purple reveal">TIMELINE</h2>
+            
+            <!-- Experience -->
+            <div class="mb-12 reveal">
+                <h3 class="text-2xl font-orbitron text-cyan-400 mb-6">EXPERIENCE</h3>
+                <div class="glass-card p-6 rounded-lg border-l-4 border-l-cyan-400">
+                    <p class="text-sm text-gray-500 mb-1">Aug 2025 – Nov 2025</p>
+                    <h4 class="text-xl font-bold text-white mb-2">Full Stack Developer Intern</h4>
+                    <p class="text-cyan-400 mb-4">Mind Coders, Indore</p>
+                    <ul class="list-disc list-inside text-gray-400 space-y-2">
+                        <li>Collaborated to build and maintain full-stack MERN applications, contributing to feature development, bug fixes, and code reviews.</li>
+                        <li>Developed responsive, reusable frontend components using React.js, improving UI consistency.</li>
+                        <li>Built and integrated backend REST APIs using Node.js and Express.js to support core application functionality.</li>
+                        <li>Managed MongoDB databases and implemented CRUD operations for efficient data storage.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="reveal">
+                <h3 class="text-2xl font-orbitron text-cyan-400 mb-6">EDUCATION</h3>
+                <div class="space-y-6">
+                    <div class="glass-card p-6 rounded-lg flex justify-between items-center">
+                        <div>
+                            <h4 class="text-xl font-bold text-white">Master of Computer Applications (MCA)</h4>
+                            <p class="text-gray-400">SAGE University, Indore</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-cyan-400 font-orbitron">2024 – 2026</p>
+                            <p class="text-gray-500 text-sm">CGPA: 8.0</p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-6 rounded-lg flex justify-between items-center">
+                        <div>
+                            <h4 class="text-xl font-bold text-white">Bachelor of Computer Applications (BCA)</h4>
+                            <p class="text-gray-400">Vishisht School of Management, Indore</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-cyan-400 font-orbitron">2021 – 2024</p>
+                            <p class="text-gray-500 text-sm">CGPA: 7.5</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <footer id="contact" class="py-24 container mx-auto px-6 relative z-10 border-t border-cyan-500/20">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <h2 class="text-4xl font-orbitron font-bold mb-8 neon-text">ESTABLISH CONNECTION</h2>
+            <p class="text-gray-400 mb-8 text-lg">I'm currently open to new opportunities and collaborations. Let's build the future together.</p>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6 mb-12">
+                <a href="tel:6265414766" class="glass-card px-6 py-4 rounded-lg flex items-center hover:text-cyan-400 transition w-full md:w-auto justify-center">
+                    <i class="fas fa-phone-alt mr-4 text-cyan-400"></i> 6265414766
+                </a>
+                <a href="mailto:aashraythakur2015.ast@gmail.com" class="glass-card px-6 py-4 rounded-lg flex items-center hover:text-cyan-400 transition w-full md:w-auto justify-center">
+                    <i class="fas fa-envelope mr-4 text-cyan-400"></i> aashraythakur2015.ast@gmail.com
+                </a>
+            </div>
+
+            <div class="flex justify-center space-x-8 text-3xl mb-12">
+                <a href="https://linkedin.com" target="_blank" class="text-gray-500 hover:text-cyan-400 hover:scale-125 transition duration-300"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com" target="_blank" class="text-gray-500 hover:text-cyan-400 hover:scale-125 transition duration-300"><i class="fab fa-github"></i></a>
+            </div>
+
+            <p class="text-gray-600 text-sm font-orbitron tracking-widest">DESIGNED & BUILT BY AASHRAY THAKUR © 2024</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Reveal Animation Script
+        window.addEventListener('scroll', () => {
+            const reveals = document.querySelectorAll('.reveal');
+
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        });
+
+        // Trigger initial reveals on load
+        window.dispatchEvent(new Event('scroll'));
+    </script>
+</body>
+</html>
